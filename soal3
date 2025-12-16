@@ -1,0 +1,22 @@
+jumlah = int(input("Masukkan jumlah mahasiswa: "))
+
+with open("nilai_mahasiswa.txt", "w") as file:
+    for i in range(jumlah):
+        print(f"\nData mahasiswa ke-{i+1}")
+        nama = input("Nama        : ")
+        tugas = float(input("Nilai Tugas: "))
+        uts = float(input("Nilai UTS  : "))
+        uas = float(input("Nilai UAS  : "))
+        file.write(f"{nama},{tugas},{uts},{uas}\n")
+
+print("\nHASIL REKAP NILAI MAHASISWA")
+print("Nama\tTugas\tUTS\tUAS\tRata2")
+
+with open("nilai_mahasiswa.txt", "r") as file:
+    for baris in file:
+        nama, tugas, uts, uas = baris.strip().split(",")
+        tugas = float(tugas)
+        uts = float(uts)
+        uas = float(uas)
+        rata = (tugas + uts + uas) / 3
+        print(f"{nama}\t{tugas}\t{uts}\t{uas}\t{rata:.2f}")

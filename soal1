@@ -1,0 +1,14 @@
+nama = input("Masukkan Nama: ")
+nim = input("Masukkan NIM: ")
+prodi = input("Masukkan Prodi: ")
+
+with open("biodata.txt", "w") as file:
+    file.write(f"{nama},{nim},{prodi}")
+
+with open("biodata.txt", "r") as file:
+    data = file.read().split(",")
+
+print("\nBIODATA ANDA TELAH TERSIMPAN TERIMAKASIH")
+print(f"Nama : {data[0]}")
+print(f"NIM  : {data[1]}")
+print(f"Prodi: {data[2]}")

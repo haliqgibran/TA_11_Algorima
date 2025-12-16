@@ -1,0 +1,15 @@
+from datetime import datetime
+try:
+    with open("biodata.txt", "r") as file:
+        data = file.read().strip().split(",")
+        nama, nim, prodi = data[0], data[1], data[2]
+
+except FileNotFoundError:
+    print("File biodata.txt tidak ditemukan. Jalankan dulu program Soal1.")
+    exit()
+    
+waktu = datetime.now().strftime("%H:%M")
+with open("log.txt", "a") as file:
+    file.write(f"[{waktu}] Program dijalankan oleh {nama} (NIM {nim}, Prodi {prodi})\n")
+
+print("Log aktivitas telah ditambahkan.")
